@@ -1,6 +1,6 @@
 """
 DSS FIELD · MQ ATMOS ENGINE
-Single meteorological engine for DreamSports events.
+Single meteorological engine for DSS events.
 
 Products:
   status.json  nowcast per sector (+0 / +3 / +6 h) with storm, snow, heat, MRI

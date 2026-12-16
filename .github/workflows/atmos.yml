@@ -1,6 +1,6 @@
 name: DSS FIELD · ATMOS
 on:
-  # GitHub's schedule is best-effort (hours apart on this repo). So each run is a
+  # Each run is a
   # 5h45 loop: engine every 10 min. The next scheduled/pushed run queues behind
   # it (concurrency) and takes over, giving continuous coverage without any
   # external pinger. A push to main cancels the loop and restarts with new code.

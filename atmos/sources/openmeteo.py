@@ -48,7 +48,7 @@ PLAUSIBLE = {   # inclusive bounds; outside → None and counted as rejected
     "lightning_potential": (0.0, 200.0),   # LPI, J/kg (not a probability)
 }
 
-HEADERS = {"User-Agent": f"DSS-ATMOS/{ENGINE_VERSION} (fernando@dreamsports.pt)"}
+HEADERS = {"User-Agent": f"DSS-ATMOS/{ENGINE_VERSION} (+https://mountainquest.pt)"}
 
 
 class SourceError(RuntimeError):
