@@ -44,9 +44,17 @@ jobs:
         run: |
           end=$((SECONDS + 340*60))
           while [ $SECONDS -lt $end ]; do
+            # MQ: FTPS (mountainquest.pt/atmos/) + cards. A manual dispatch runs only the event it names.
             python -m atmos.run --event "${{ github.event.inputs.event || 'events/mq.yaml' }}" --products status,field --publish --cards || true
-            # Second target, independent of FTPS: a failure here never stops the loop.
-            bash scripts/publish_pages.sh "${{ github.event.inputs.event || 'events/mq.yaml' }}" || echo "::warning::GitHub Pages publish failed"
+            EVENTS="${{ github.event.inputs.event || 'events/mq.yaml' }}"
+            # Terra Norte: computed every cycle, published on Pages only (no FTPS, no cards).
+            if [ -z "${{ github.event.inputs.event }}" ]; then
+              # HEALTHCHECK_URL empty: the watchdog keeps watching MQ only, a TN failure never raises a false MQ alarm.
+              HEALTHCHECK_URL= python -m atmos.run --event events/terranorte.yaml --products status,field || true
+              EVENTS="$EVENTS events/terranorte.yaml"
+            fi
+            # Second target, independent of FTPS: one push per cycle for all events. A failure never stops the loop.
+            bash scripts/publish_pages.sh $EVENTS || echo "::warning::GitHub Pages publish failed"
             sleep 600
           done
       - uses: actions/upload-artifact@v4
