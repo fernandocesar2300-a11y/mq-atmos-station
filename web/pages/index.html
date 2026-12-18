@@ -1,0 +1,121 @@
+<!-- ∆ DS² · FC · MMXXVI -->
+<!--
+  ∆ DS² · ATM
+  MISSION  ATMOS · página de estado do motor meteorológico
+  WHAT     Lê events.json e, por cada evento, <slug>/status.json e <slug>/field.json.
+           Mostra última leitura, versão do motor, setores e fontes em falha.
+  WHERE    Raiz de https://atmos.ds2.run (ramo gh-pages, publicado por scripts/publish_pages.sh)
+  REV      1 · 2026-12-18
+  D··S··S
+-->
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATMOS · DS²</title>
+<meta name="description" content="Estado do motor meteorológico ATMOS.">
+<meta name="robots" content="noindex">
+<style>
+#ds2-atm{--gold:#d4af37;--bg:#030303;--s1:#0d0d0d;--line:rgba(255,255,255,.09);--txt:#f4f4f4;--dim:#8a8577;--ok:#00ff9d;--warn:#ffcc00;--crit:#ff3333;
+  --mono:ui-monospace,"JetBrains Mono","SFMono-Regular",Menlo,Consolas,monospace;
+  min-height:100vh;margin:0;padding:28px 18px 40px;background:var(--bg);color:var(--txt);font-family:var(--mono);font-size:14px;line-height:1.5;box-sizing:border-box}
+#ds2-atm *{box-sizing:border-box}
+#ds2-atm .wrap{max-width:760px;margin:0 auto}
+#ds2-atm .bar{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line);letter-spacing:.14em;font-size:12px}
+#ds2-atm .bar a{color:var(--gold);text-decoration:none}
+#ds2-atm .bar span{color:var(--dim)}
+#ds2-atm h1{margin:34px 0 4px;font-size:30px;letter-spacing:.2em;font-weight:700}
+#ds2-atm .lead{margin:0 0 28px;color:var(--dim);font-size:12px;letter-spacing:.08em}
+#ds2-atm .card{border:1px solid var(--line);background:var(--s1);padding:18px;margin-bottom:16px}
+#ds2-atm .card h2{margin:0 0 14px;font-size:15px;letter-spacing:.12em;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#ds2-atm .tag{font-size:11px;letter-spacing:.12em;padding:2px 8px;border:1px solid currentColor}
+#ds2-atm .ok{color:var(--ok)} #ds2-atm .warn{color:var(--warn)} #ds2-atm .crit{color:var(--crit)} #ds2-atm .mute{color:var(--dim)}
+#ds2-atm dl{display:grid;grid-template-columns:minmax(120px,34%) 1fr;gap:6px 14px;margin:0}
+#ds2-atm dt{color:var(--dim);font-size:12px;letter-spacing:.06em}
+#ds2-atm dd{margin:0;word-break:break-word}
+#ds2-atm .links{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12px}
+#ds2-atm .links a{color:var(--gold);margin-right:16px}
+#ds2-atm .foot{margin-top:34px;color:var(--dim);font-size:11px;letter-spacing:.12em;text-align:center}
+</style>
+</head>
+<body style="margin:0">
+<div id="ds2-atm" data-origin="41.2971,-7.7454">
+  <div class="wrap">
+    <div class="bar"><a href="https://ds2.run/">∆ DS²</a><span>ATM</span></div>
+    <h1>ATMOS</h1>
+    <p class="lead">Motor meteorológico. Estado da última execução por evento.</p>
+    <div id="ds2-atm-list"><div class="card mute">A carregar.</div></div>
+    <div class="foot">DS² · 48.8767°S 123.3933°W</div>
+  </div>
+</div>
+<script>
+(function(){
+  /* ∆ 01 · PRELAUNCH */
+  var root = document.getElementById('ds2-atm-list');
+  function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+  function getJ(url){ return fetch(url, {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
+  function row(dl, k, v, cls){ dl.appendChild(el('dt', null, k)); dl.appendChild(el('dd', cls || null, v)); }
+
+  /* ∆ 02 · TELEMETRY */
+  // LIVE abaixo de 1 h · ATUALIZADO até 12 h · depois disso, sem leitura recente
+  function freshness(iso){
+    var t = Date.parse(iso); if(isNaN(t)) return {label:'SEM DATA', cls:'mute', age:''};
+    var min = Math.max(0, Math.round((Date.now() - t) / 60000));
+    var age = min < 60 ? 'há ' + min + ' min' : 'há ' + Math.floor(min/60) + ' h ' + (min%60) + ' min';
+    if(min < 60) return {label:'LIVE', cls:'ok', age:age};
+    if(min < 720) return {label:'ATUALIZADO', cls:'warn', age:age};
+    return {label:'SEM LEITURA RECENTE', cls:'crit', age:age};
+  }
+  function rankCls(r){ return r >= 70 ? 'crit' : r >= 40 ? 'warn' : 'ok'; }
+
+  /* ∆ 03 · DISPLAY */
+  function card(slug, st, fd){
+    var c = el('div', 'card'), h = el('h2'), ref = st || fd;
+    h.appendChild(el('span', null, (ref && ref.event_name) || slug.toUpperCase()));
+    var fr = freshness(ref && ref.timestamp_utc);
+    var degraded = !!((st && st.degraded) || (fd && fd.degraded));
+    h.appendChild(el('span', 'tag ' + (degraded ? 'crit' : fr.cls), degraded ? 'DEGRADADO' : fr.label));
+    c.appendChild(h);
+    var dl = el('dl');
+    if(ref){
+      row(dl, 'Última leitura', String(ref.timestamp_local || ref.timestamp_utc || '').replace('T', ' ').slice(0, 16) + ' · ' + fr.age);
+      row(dl, 'Motor', 'ATMOS ' + ref.engine_version + ' · schema ' + ref.schema_version);
+    }
+    if(st && st.summary){
+      row(dl, 'Nível', st.summary.alert_level + ' (' + st.summary.alert_rank + ')', rankCls(st.summary.alert_rank));
+      row(dl, 'Setores', st.summary.sectors_ok + ' / ' + st.summary.sectors_expected, st.summary.sectors_ok < st.summary.sectors_expected ? 'warn' : null);
+    } else { row(dl, 'status.json', 'indisponível', 'crit'); }
+    if(fd){ row(dl, 'Previsão 7 dias', fd.points_ok + ' / ' + fd.points_expected + ' pontos', fd.points_ok < fd.points_expected ? 'warn' : null); }
+    else { row(dl, 'field.json', 'indisponível', 'crit'); }
+    var failed = (ref && ref.sources_failed) || [];
+    row(dl, 'Fontes em falha', failed.length ? failed.join(' · ') : 'nenhuma', failed.length ? 'warn' : null);
+    if(degraded){ row(dl, 'Motivo', (st && st.degraded_reason) || (fd && fd.degraded_reason) || '', 'crit'); }
+    c.appendChild(dl);
+    var links = el('div', 'links');
+    ['status.json', 'field.json'].forEach(function(f){ var a = el('a', null, f); a.href = slug + '/' + f; links.appendChild(a); });
+    c.appendChild(links);
+    return c;
+  }
+
+  /* ∆ 04 · GUIDANCE */
+  getJ('events.json').then(function(d){
+    var slugs = (d && d.events) || [];
+    if(!slugs.length) throw new Error('empty');
+    return Promise.all(slugs.map(function(s){
+      return Promise.all([getJ(s + '/status.json').catch(function(){ return null; }), getJ(s + '/field.json').catch(function(){ return null; })])
+        .then(function(r){ return card(s, r[0], r[1]); });
+    }));
+  }).then(function(cards){
+    root.textContent = ''; cards.forEach(function(c){ root.appendChild(c); });
+  }).catch(function(){
+    /* ∆ 05 · ABORT */
+    root.textContent = ''; root.appendChild(el('div', 'card crit', 'Sem dados publicados.'));
+  });
+
+  console.log('%c∆ DS² · ATM', 'color:#F5D800;font-weight:700;letter-spacing:.2em');
+})();
+</script>
+<!-- I vonder vere Guenter vent? -->
+</body>
+</html>
