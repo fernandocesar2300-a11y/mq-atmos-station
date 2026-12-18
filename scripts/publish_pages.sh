@@ -4,22 +4,27 @@
 #        Copies output/<slug>/{status.json,field.json,*.png} to the gh-pages branch
 #        under /<slug>/, plus the status page, CNAME and events.json at the root.
 # WHERE: served by GitHub Pages at https://atmos.ds2.run/<slug>/status.json
-# HOW:   bash scripts/publish_pages.sh events/mq.yaml
+# HOW:   bash scripts/publish_pages.sh events/mq.yaml [events/terranorte.yaml ...]   (one commit for all)
 # NOTES: gh-pages always holds ONE commit (rewritten every cycle, no history growth).
 #        Other events' folders already on the branch are preserved.
 #        Never fails the engine loop: the caller ignores a non-zero exit.
 set -euo pipefail
 
-EVENT="${1:?usage: publish_pages.sh events/<name>.yaml}"
+[ "$#" -ge 1 ] || { echo "usage: publish_pages.sh events/<name>.yaml [...]" >&2; exit 1; }
 REMOTE="${PAGES_REMOTE:-origin}"
 BRANCH="${PAGES_BRANCH:-gh-pages}"
 DOMAIN="${PAGES_DOMAIN:-atmos.ds2.run}"
 OUT_ROOT="${ATMOS_OUT:-output}"
 
-SLUG="$(python -c 'import sys; from atmos.config import load_event; print(load_event(sys.argv[1]).slug)' "$EVENT")"
-case "$SLUG" in ""|*[!a-z0-9_-]*) echo "pages: invalid slug '$SLUG'" >&2; exit 1;; esac
-SRC="$OUT_ROOT/$SLUG"
-[ -f "$SRC/status.json" ] || [ -f "$SRC/field.json" ] || { echo "pages: nothing to publish in $SRC" >&2; exit 1; }
+# Events with products on disk. One without products is skipped: its folder on gh-pages stays as it was.
+SLUGS=()
+for EVENT in "$@"; do
+  SLUG="$(python -c 'import sys; from atmos.config import load_event; print(load_event(sys.argv[1]).slug)' "$EVENT")" || { echo "pages: cannot read $EVENT" >&2; continue; }
+  case "$SLUG" in ""|*[!a-z0-9_-]*) echo "pages: invalid slug '$SLUG'" >&2; continue;; esac
+  if [ -f "$OUT_ROOT/$SLUG/status.json" ] || [ -f "$OUT_ROOT/$SLUG/field.json" ]; then SLUGS+=("$SLUG")
+  else echo "pages: nothing to publish for $SLUG" >&2; fi
+done
+[ "${#SLUGS[@]}" -gt 0 ] || { echo "pages: nothing to publish" >&2; exit 1; }
 
 export GIT_AUTHOR_NAME="atmos-engine" GIT_AUTHOR_EMAIL="atmos-engine@users.noreply.github.com"
 export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
@@ -32,16 +37,19 @@ add_file() {   # add_file <local path> <path in branch>
 
 # errexit is off inside a function called as `f || ...`, so every step that matters returns explicitly.
 build_and_push() {   # build_and_push <base sha or empty>
-  local base="$1" tree commit tmp name
+  local base="$1" tree commit tmp name SLUG SRC
   if [ -n "$base" ]; then git read-tree "$base" || return 1; else git read-tree --empty || return 1; fi
 
-  # this event's folder is rebuilt from scratch; other events are left as they are
-  git rm -r -q --cached --ignore-unmatch -- "$SLUG" >/dev/null || return 1
-  for name in status.json field.json banner.png; do
-    if [ -f "$SRC/$name" ]; then add_file "$SRC/$name" "$SLUG/$name" || return 1; fi
-  done
-  for name in "$SRC"/sector_*.png; do
-    if [ -f "$name" ]; then add_file "$name" "$SLUG/${name##*/}" || return 1; fi
+  # each published event's folder is rebuilt from scratch; events not in this call are left as they are
+  for SLUG in "${SLUGS[@]}"; do
+    SRC="$OUT_ROOT/$SLUG"
+    git rm -r -q --cached --ignore-unmatch -- "$SLUG" >/dev/null || return 1
+    for name in status.json field.json banner.png; do
+      if [ -f "$SRC/$name" ]; then add_file "$SRC/$name" "$SLUG/$name" || return 1; fi
+    done
+    for name in "$SRC"/sector_*.png; do
+      if [ -f "$name" ]; then add_file "$name" "$SLUG/${name##*/}" || return 1; fi
+    done
   done
 
   # root: status page, custom domain, no Jekyll, list of events present
@@ -56,9 +64,9 @@ build_and_push() {   # build_and_push <base sha or empty>
   tree="$(git write-tree)" || return 1
   rm -rf "$tmp"
 
-  commit="$(git commit-tree "$tree" -m "atmos: $SLUG $(date -u +%Y-%m-%dT%H:%M:%SZ)")" || return 1
+  commit="$(git commit-tree "$tree" -m "atmos: ${SLUGS[*]} $(date -u +%Y-%m-%dT%H:%M:%SZ)")" || return 1
   git push -q --force-with-lease="$BRANCH:$base" "$REMOTE" "$commit:refs/heads/$BRANCH" || return 1
-  echo "pages: $SLUG -> $BRANCH ($(git rev-parse --short "$commit"))"
+  echo "pages: ${SLUGS[*]} -> $BRANCH ($(git rev-parse --short "$commit"))"
 }
 
 publish_once() {

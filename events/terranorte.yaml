@@ -1,7 +1,7 @@
 slug: terranorte
 name: Terra Norte
 timezone: Europe/Lisbon
-event_date: 2026-10-17
+# event_date: edição 2027 por confirmar. Fica vazio até ser pública (field.json é público).
 publish_dir: atmos/terranorte
 window: { start_local: 8, end_local: 20 }
 thresholds: { rain_mmh: 0.5, gust_kmh: 45, cold_c: 8, heat_c: 26 }

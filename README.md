@@ -23,6 +23,7 @@ Contract for consumers: ATMOS_CONTRACT.md.
    (`scripts/publish_pages.sh`, called by the workflow after every engine run). The branch holds a single
    commit rewritten each cycle. The root carries a status page (`web/pages/index.html`) and `events.json`.
    The two targets are independent: either can fail without stopping the other.
+   Every cycle computes Mountain Quest (FTPS + Pages) and Terra Norte (Pages only, `/terranorte/`).
 
 ## Scheduling
 
