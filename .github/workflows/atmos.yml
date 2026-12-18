@@ -16,6 +16,8 @@ on:
 concurrency:
   group: atmos-${{ github.event.inputs.event || 'events/mq.yaml' }}
   cancel-in-progress: true
+permissions:
+  contents: write   # second publication target: gh-pages branch (https://atmos.ds2.run)
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -43,6 +45,8 @@ jobs:
           end=$((SECONDS + 340*60))
           while [ $SECONDS -lt $end ]; do
             python -m atmos.run --event "${{ github.event.inputs.event || 'events/mq.yaml' }}" --products status,field --publish --cards || true
+            # Second target, independent of FTPS: a failure here never stops the loop.
+            bash scripts/publish_pages.sh "${{ github.event.inputs.event || 'events/mq.yaml' }}" || echo "::warning::GitHub Pages publish failed"
             sleep 600
           done
       - uses: actions/upload-artifact@v4

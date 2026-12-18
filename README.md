@@ -16,6 +16,14 @@ Layout: `atmos/sources` (Open-Meteo, IPMA, AEMET, NASA) · `atmos/physics` (EEI,
 
 Contract for consumers: ATMOS_CONTRACT.md.
 
+## Publication targets
+
+1. FTPS to the event's `publish_dir` (see `atmos/publish/ftp.py`).
+2. GitHub Pages, branch `gh-pages`, served at `https://atmos.ds2.run/<slug>/status.json` and `field.json`
+   (`scripts/publish_pages.sh`, called by the workflow after every engine run). The branch holds a single
+   commit rewritten each cycle. The root carries a status page (`web/pages/index.html`) and `events.json`.
+   The two targets are independent: either can fail without stopping the other.
+
 ## Scheduling
 
 Each workflow run is a loop that executes the engine every 10 minutes. The next run (cron,
