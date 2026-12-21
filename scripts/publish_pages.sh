@@ -2,7 +2,7 @@
 # ∆ DS² · ATMOS · publish_pages.sh
 # WHAT:  second publication target for the engine products (the first is FTPS).
 #        Copies output/<slug>/{status.json,field.json,*.png} to the gh-pages branch
-#        under /<slug>/, plus the status page, CNAME and events.json at the root.
+#        under /<slug>/, plus web/pages/* (status page, icons), CNAME and events.json at the root.
 # WHERE: served by GitHub Pages at https://atmos.ds2.run/<slug>/status.json
 # HOW:   bash scripts/publish_pages.sh events/mq.yaml [events/terranorte.yaml ...]   (one commit for all)
 # NOTES: gh-pages always holds ONE commit (rewritten every cycle, no history growth).
@@ -54,12 +54,16 @@ build_and_push() {   # build_and_push <base sha or empty>
 
   # root: status page, custom domain, no Jekyll, list of events present
   tmp="$(mktemp -d)" || return 1
-  add_file web/pages/index.html index.html || return 1
+  # every file under web/pages/ goes to the root (status page, favicon, icons)
+  while IFS= read -r name; do
+    add_file "web/pages/$name" "$name" || return 1
+  done < <(cd web/pages && find . -type f | sed 's|^\./||' | sort)
   printf '%s\n' "$DOMAIN" > "$tmp/CNAME" && add_file "$tmp/CNAME" CNAME || return 1
   : > "$tmp/.nojekyll" && add_file "$tmp/.nojekyll" .nojekyll || return 1
   tree="$(git write-tree)" || return 1
-  git ls-tree -d --name-only "$tree" \
-    | python -c 'import sys,json; print(json.dumps({"events":[l.strip() for l in sys.stdin if l.strip()]}))' > "$tmp/events.json" || return 1
+  # an event is a top-level folder holding status.json or field.json (icons/ and others are not)
+  git ls-tree -r --name-only "$tree" \
+    | python -c 'import sys,json; print(json.dumps({"events":sorted({l.split("/")[0] for l in sys.stdin if l.count("/")==1 and l.strip().split("/")[1] in ("status.json","field.json")})}))' > "$tmp/events.json" || return 1
   add_file "$tmp/events.json" events.json || return 1
   tree="$(git write-tree)" || return 1
   rm -rf "$tmp"
