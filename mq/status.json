@@ -1,0 +1,720 @@
+{
+  "schema_version": 3,
+  "engine_version": "22.0",
+  "product": "status",
+  "run_id": "76161100d44b",
+  "event": "mq",
+  "event_name": "Mountain Quest",
+  "timestamp_utc": "2026-12-26T11:14:57.684967+00:00",
+  "timestamp_local": "2026-12-26T11:14:57.684967+00:00",
+  "last_update": "11:14",
+  "degraded": false,
+  "degraded_reason": null,
+  "data_sources": [
+    "ECMWF IFS 0.25° (Open-Meteo ecmwf_ifs025) — primary",
+    "DWD ICON-EU (Open-Meteo icon_seamless) — secondary + storm diagnostics",
+    "IPMA point forecast — anchor",
+    "IPMA warnings — institutional override",
+    "AEMET CAP — NW Iberia override",
+    "NASA POWER — irradiance fallback",
+    "DSS microclimate — wind exposure, valley window"
+  ],
+  "consensus_engine": {
+    "weights": {
+      "IFS": 0.55,
+      "ICON": 0.35,
+      "IPMA": 0.1
+    },
+    "models_identical_detected": false
+  },
+  "summary": {
+    "alert_level": "DANGER",
+    "alert_rank": 80,
+    "worst_sector": "SERRA DO MARÃO",
+    "min_mri": 0,
+    "max_wind": 10.9,
+    "max_gust": 35.9,
+    "snow_detected": false,
+    "storm_detected": false,
+    "storm_level": "NONE",
+    "heat_detected": false,
+    "heat_level": "NONE",
+    "max_wbgt_c": 8.1,
+    "aemet_storm_alert": false,
+    "aemet_alert_text": "AEMET error: not well-formed (invalid token): line 1, column 50",
+    "ipma_active": false,
+    "nasa_power_coverage": "0/6",
+    "ipma_forecast_coverage": "6/6",
+    "divergence_log": [
+      {
+        "sector": "AMARANTE",
+        "status": "UNCERTAIN",
+        "temp_spread": 0.8,
+        "gust_spread": 15.4
+      },
+      {
+        "sector": "S. DA ABOBOREIRA",
+        "status": "DIVERGENT",
+        "temp_spread": 4.7,
+        "gust_spread": 2.5
+      },
+      {
+        "sector": "SERRA DO MARÃO",
+        "status": "DIVERGENT",
+        "temp_spread": 7.6,
+        "gust_spread": 6.5
+      },
+      {
+        "sector": "GAVIÃO",
+        "status": "DIVERGENT",
+        "temp_spread": 7.6,
+        "gust_spread": 6.5
+      },
+      {
+        "sector": "SERRA DO ALVÃO",
+        "status": "DIVERGENT",
+        "temp_spread": 10.2,
+        "gust_spread": 11.5
+      },
+      {
+        "sector": "SRA. GRAÇA",
+        "status": "DIVERGENT",
+        "temp_spread": 3.8,
+        "gust_spread": 14.1
+      }
+    ],
+    "divergent_sectors": [
+      "S. DA ABOBOREIRA",
+      "SERRA DO MARÃO",
+      "GAVIÃO",
+      "SERRA DO ALVÃO",
+      "SRA. GRAÇA"
+    ],
+    "sectors_failed": [],
+    "sectors_ok": 6,
+    "sectors_expected": 6,
+    "ipma_upcoming": []
+  },
+  "sectors": [
+    {
+      "id": 1,
+      "name": "AMARANTE",
+      "coords": {
+        "lat": 41.2709,
+        "lon": -8.0797,
+        "elevation": 65
+      },
+      "terrain_type": "FLAT",
+      "description": "START / BASE",
+      "current": {
+        "eei": 9,
+        "status": "WARNING",
+        "status_rank": 60,
+        "color": "#e67e22",
+        "temp": 9.6,
+        "wind": 5.9,
+        "gust": 15.2,
+        "rain": 0.0,
+        "humidity": 72.0,
+        "irradiance": 297.8,
+        "irradiance_source": "OPEN_METEO",
+        "freezing_level": 1542.0,
+        "code": 2,
+        "snow_detected": false,
+        "snow_intensity": null,
+        "cape": 0.0,
+        "lifted_index": 0.0,
+        "cin": 0.0,
+        "lightning_potential": 0,
+        "storm_level": "NONE",
+        "ipma_warnings": [],
+        "heat": {
+          "wbgt_c": 8.1,
+          "heat_level": "NONE",
+          "in_window": true
+        },
+        "microclimate_notes": null,
+        "microclimate_log": [],
+        "calibration": null
+      },
+      "forecast_3h": {
+        "eei": 16.8,
+        "temp": 15.1,
+        "wind": 2.8,
+        "gust": 11.2,
+        "rain": 0.0,
+        "code": 1,
+        "lightning_potential": 0
+      },
+      "forecast_6h": {
+        "eei": 9.9,
+        "temp": 11.8,
+        "wind": 1.6,
+        "gust": 5.4,
+        "rain": 0.0,
+        "code": 0,
+        "lightning_potential": 0
+      },
+      "consensus": {
+        "status": "UNCERTAIN",
+        "models_identical": false,
+        "temp_spread": 0.8,
+        "precip_spread": 0,
+        "wind_spread": 6.1,
+        "gust_spread": 15.4,
+        "ifs_temp": 9.3,
+        "icon_temp": 10.1,
+        "ifs_gust": 21.0,
+        "icon_gust": 6.0,
+        "ipma_temp": null,
+        "storm_confirmed": false,
+        "hail_confirmed": false,
+        "clear_confirmed": true,
+        "sources_active": 3,
+        "ipma_station": "IPMA/Guimarães (daily)"
+      },
+      "sources": {
+        "missing": {
+          "ecmwf_ifs025": [
+            "freezing_level_height",
+            "lifted_index",
+            "convective_inhibition",
+            "lightning_potential"
+          ],
+          "icon_seamless": [
+            "lifted_index",
+            "lightning_potential"
+          ]
+        },
+        "rejected": {
+          "ecmwf_ifs025": {},
+          "icon_seamless": {}
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "S. DA ABOBOREIRA",
+      "coords": {
+        "lat": 41.1946,
+        "lon": -8.0563,
+        "elevation": 760
+      },
+      "terrain_type": "CLIMB",
+      "description": "ENTRY POINT",
+      "current": {
+        "eei": 7,
+        "status": "WARNING",
+        "status_rank": 60,
+        "color": "#e67e22",
+        "temp": 8.0,
+        "wind": 7.0,
+        "gust": 20.2,
+        "rain": 0.0,
+        "humidity": 65.0,
+        "irradiance": 302.3,
+        "irradiance_source": "OPEN_METEO",
+        "freezing_level": 1760.0,
+        "code": 2,
+        "snow_detected": false,
+        "snow_intensity": null,
+        "cape": 0.0,
+        "lifted_index": 0.0,
+        "cin": 0.0,
+        "lightning_potential": 0,
+        "storm_level": "NONE",
+        "ipma_warnings": [],
+        "heat": {
+          "wbgt_c": 6.1,
+          "heat_level": "NONE",
+          "in_window": true
+        },
+        "microclimate_notes": null,
+        "microclimate_log": [
+          "valley+1.5"
+        ],
+        "calibration": null
+      },
+      "forecast_3h": {
+        "eei": 14.5,
+        "temp": 13.1,
+        "wind": 2.8,
+        "gust": 13.1,
+        "rain": 0.0,
+        "code": 1,
+        "lightning_potential": 0
+      },
+      "forecast_6h": {
+        "eei": 7.2,
+        "temp": 9.6,
+        "wind": 1.1,
+        "gust": 8.8,
+        "rain": 0.0,
+        "code": 0,
+        "lightning_potential": 0
+      },
+      "consensus": {
+        "status": "DIVERGENT",
+        "models_identical": false,
+        "temp_spread": 4.7,
+        "precip_spread": 0,
+        "wind_spread": 3.0,
+        "gust_spread": 2.5,
+        "ifs_temp": 5.1,
+        "icon_temp": 9.8,
+        "ifs_gust": 21.0,
+        "icon_gust": 19.0,
+        "ipma_temp": 2.3,
+        "storm_confirmed": false,
+        "hail_confirmed": false,
+        "clear_confirmed": true,
+        "sources_active": 3,
+        "ipma_station": "IPMA/Vila Real (daily)"
+      },
+      "sources": {
+        "missing": {
+          "ecmwf_ifs025": [
+            "freezing_level_height",
+            "lifted_index",
+            "convective_inhibition",
+            "lightning_potential"
+          ],
+          "icon_seamless": [
+            "lifted_index",
+            "lightning_potential"
+          ]
+        },
+        "rejected": {
+          "ecmwf_ifs025": {},
+          "icon_seamless": {
+            "convective_inhibition": 5
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "SERRA DO MARÃO",
+      "coords": {
+        "lat": 41.2484,
+        "lon": -7.8862,
+        "elevation": 1390
+      },
+      "terrain_type": "DESCEND",
+      "description": "HIGH MOUNTAIN",
+      "current": {
+        "eei": 0,
+        "status": "DANGER",
+        "status_rank": 80,
+        "color": "#e74c3c",
+        "temp": 2.9,
+        "wind": 10.9,
+        "gust": 35.9,
+        "rain": 0.0,
+        "humidity": 58.0,
+        "irradiance": 302.3,
+        "irradiance_source": "OPEN_METEO",
+        "freezing_level": 1944.0,
+        "code": 2,
+        "snow_detected": false,
+        "snow_intensity": null,
+        "cape": 0.0,
+        "lifted_index": 0.0,
+        "cin": 0.0,
+        "lightning_potential": 0,
+        "storm_level": "NONE",
+        "ipma_warnings": [],
+        "heat": {
+          "wbgt_c": 0.8,
+          "heat_level": "NONE",
+          "in_window": true
+        },
+        "microclimate_notes": null,
+        "microclimate_log": [
+          "calT-0.7",
+          "calW×1.26",
+          "high+30%V"
+        ],
+        "calibration": {
+          "temp_offset": -0.7,
+          "wind_factor": 1.261,
+          "station": "Vila Real (Cidade)",
+          "dist_km": 13.9,
+          "age_h": 6.2
+        }
+      },
+      "forecast_3h": {
+        "eei": 7.0,
+        "temp": 7.2,
+        "wind": 7.2,
+        "gust": 33.0,
+        "rain": 0.0,
+        "code": 1,
+        "lightning_potential": 0
+      },
+      "forecast_6h": {
+        "eei": -0.8,
+        "temp": 3.3,
+        "wind": 3.6,
+        "gust": 23.3,
+        "rain": 0.0,
+        "code": 0,
+        "lightning_potential": 0
+      },
+      "consensus": {
+        "status": "DIVERGENT",
+        "models_identical": false,
+        "temp_spread": 7.6,
+        "precip_spread": 0,
+        "wind_spread": 4.0,
+        "gust_spread": 6.5,
+        "ifs_temp": 1.2,
+        "icon_temp": 8.8,
+        "ifs_gust": 21.0,
+        "icon_gust": 28.0,
+        "ipma_temp": -1.7,
+        "storm_confirmed": false,
+        "hail_confirmed": false,
+        "clear_confirmed": true,
+        "sources_active": 3,
+        "ipma_station": "IPMA/Vila Real (daily)"
+      },
+      "sources": {
+        "missing": {
+          "ecmwf_ifs025": [
+            "freezing_level_height",
+            "lifted_index",
+            "convective_inhibition",
+            "lightning_potential"
+          ],
+          "icon_seamless": [
+            "lifted_index",
+            "lightning_potential"
+          ]
+        },
+        "rejected": {
+          "ecmwf_ifs025": {},
+          "icon_seamless": {
+            "convective_inhibition": 5
+          }
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "GAVIÃO",
+      "coords": {
+        "lat": 41.2777,
+        "lon": -7.9462,
+        "elevation": 986
+      },
+      "terrain_type": "CLIMB",
+      "description": "THE FILTER",
+      "current": {
+        "eei": 4,
+        "status": "DANGER",
+        "status_rank": 80,
+        "color": "#e74c3c",
+        "temp": 5.8,
+        "wind": 8.4,
+        "gust": 29.9,
+        "rain": 0.0,
+        "humidity": 58.0,
+        "irradiance": 302.3,
+        "irradiance_source": "OPEN_METEO",
+        "freezing_level": 1986.0,
+        "code": 2,
+        "snow_detected": false,
+        "snow_intensity": null,
+        "cape": 0.0,
+        "lifted_index": 0.0,
+        "cin": 0.0,
+        "lightning_potential": 0,
+        "storm_level": "NONE",
+        "ipma_warnings": [],
+        "heat": {
+          "wbgt_c": 3.6,
+          "heat_level": "NONE",
+          "in_window": true
+        },
+        "microclimate_notes": null,
+        "microclimate_log": [
+          "calT-0.7",
+          "calW×1.26"
+        ],
+        "calibration": {
+          "temp_offset": -0.7,
+          "wind_factor": 1.261,
+          "station": "Vila Real (Cidade)",
+          "dist_km": 17.5,
+          "age_h": 6.2
+        }
+      },
+      "forecast_3h": {
+        "eei": 10.8,
+        "temp": 10.2,
+        "wind": 5.5,
+        "gust": 27.5,
+        "rain": 0.0,
+        "code": 1,
+        "lightning_potential": 0
+      },
+      "forecast_6h": {
+        "eei": 3.0,
+        "temp": 6.3,
+        "wind": 2.8,
+        "gust": 19.4,
+        "rain": 0.0,
+        "code": 0,
+        "lightning_potential": 0
+      },
+      "consensus": {
+        "status": "DIVERGENT",
+        "models_identical": false,
+        "temp_spread": 7.6,
+        "precip_spread": 0,
+        "wind_spread": 4.0,
+        "gust_spread": 6.5,
+        "ifs_temp": 4.2,
+        "icon_temp": 11.8,
+        "ifs_gust": 21.0,
+        "icon_gust": 28.0,
+        "ipma_temp": 0.9,
+        "storm_confirmed": false,
+        "hail_confirmed": false,
+        "clear_confirmed": true,
+        "sources_active": 3,
+        "ipma_station": "IPMA/Vila Real (daily)"
+      },
+      "sources": {
+        "missing": {
+          "ecmwf_ifs025": [
+            "freezing_level_height",
+            "lifted_index",
+            "convective_inhibition",
+            "lightning_potential"
+          ],
+          "icon_seamless": [
+            "lifted_index",
+            "lightning_potential"
+          ]
+        },
+        "rejected": {
+          "ecmwf_ifs025": {},
+          "icon_seamless": {
+            "convective_inhibition": 5
+          }
+        }
+      }
+    },
+    {
+      "id": 5,
+      "name": "SERRA DO ALVÃO",
+      "coords": {
+        "lat": 41.3738,
+        "lon": -7.8053,
+        "elevation": 1043
+      },
+      "terrain_type": "FLAT",
+      "description": "PLATEAU",
+      "current": {
+        "eei": 2,
+        "status": "DANGER",
+        "status_rank": 80,
+        "color": "#e74c3c",
+        "temp": 4.3,
+        "wind": 7.9,
+        "gust": 25.9,
+        "rain": 0.0,
+        "humidity": 68.0,
+        "irradiance": 304.6,
+        "irradiance_source": "OPEN_METEO",
+        "freezing_level": 1812.0,
+        "code": 2,
+        "snow_detected": false,
+        "snow_intensity": null,
+        "cape": 0.0,
+        "lifted_index": 0.0,
+        "cin": 0.0,
+        "lightning_potential": 0,
+        "storm_level": "NONE",
+        "ipma_warnings": [],
+        "heat": {
+          "wbgt_c": 2.7,
+          "heat_level": "NONE",
+          "in_window": true
+        },
+        "microclimate_notes": null,
+        "microclimate_log": [
+          "calT-0.7",
+          "calW×1.26",
+          "high+30%V"
+        ],
+        "calibration": {
+          "temp_offset": -0.7,
+          "wind_factor": 1.261,
+          "station": "Vila Real (Cidade)",
+          "dist_km": 9.0,
+          "age_h": 6.2
+        }
+      },
+      "forecast_3h": {
+        "eei": 7.1,
+        "temp": 7.6,
+        "wind": 10.3,
+        "gust": 30.7,
+        "rain": 0.0,
+        "code": 2,
+        "lightning_potential": 0
+      },
+      "forecast_6h": {
+        "eei": 0.5,
+        "temp": 4.4,
+        "wind": 4.8,
+        "gust": 23.2,
+        "rain": 0.0,
+        "code": 0,
+        "lightning_potential": 0
+      },
+      "consensus": {
+        "status": "DIVERGENT",
+        "models_identical": false,
+        "temp_spread": 10.2,
+        "precip_spread": 0,
+        "wind_spread": 3.8,
+        "gust_spread": 11.5,
+        "ifs_temp": 1.5,
+        "icon_temp": 11.7,
+        "ifs_gust": 13.0,
+        "icon_gust": 24.0,
+        "ipma_temp": 0.5,
+        "storm_confirmed": false,
+        "hail_confirmed": false,
+        "clear_confirmed": true,
+        "sources_active": 3,
+        "ipma_station": "IPMA/Vila Real (daily)"
+      },
+      "sources": {
+        "missing": {
+          "ecmwf_ifs025": [
+            "freezing_level_height",
+            "lifted_index",
+            "convective_inhibition",
+            "lightning_potential"
+          ],
+          "icon_seamless": [
+            "lifted_index",
+            "lightning_potential"
+          ]
+        },
+        "rejected": {
+          "ecmwf_ifs025": {},
+          "icon_seamless": {
+            "convective_inhibition": 3
+          }
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "SRA. GRAÇA",
+      "coords": {
+        "lat": 41.4168,
+        "lon": -7.9106,
+        "elevation": 950
+      },
+      "terrain_type": "CLIMB",
+      "description": "THE CLIMB",
+      "current": {
+        "eei": 7,
+        "status": "WARNING",
+        "status_rank": 60,
+        "color": "#e67e22",
+        "temp": 8.3,
+        "wind": 5.2,
+        "gust": 18.8,
+        "rain": 0.0,
+        "humidity": 50.0,
+        "irradiance": 332.4,
+        "irradiance_source": "OPEN_METEO",
+        "freezing_level": 2227.0,
+        "code": 2,
+        "snow_detected": false,
+        "snow_intensity": null,
+        "cape": 0.0,
+        "lifted_index": 0.0,
+        "cin": 0.0,
+        "lightning_potential": 0,
+        "storm_level": "NONE",
+        "ipma_warnings": [],
+        "heat": {
+          "wbgt_c": 5.6,
+          "heat_level": "NONE",
+          "in_window": true
+        },
+        "microclimate_notes": null,
+        "microclimate_log": [],
+        "calibration": null
+      },
+      "forecast_3h": {
+        "eei": 13.3,
+        "temp": 12.1,
+        "wind": 4.5,
+        "gust": 21.2,
+        "rain": 0.0,
+        "code": 1,
+        "lightning_potential": 0
+      },
+      "forecast_6h": {
+        "eei": 4.9,
+        "temp": 7.8,
+        "wind": 2.6,
+        "gust": 16.1,
+        "rain": 0.0,
+        "code": 1,
+        "lightning_potential": 0
+      },
+      "consensus": {
+        "status": "DIVERGENT",
+        "models_identical": false,
+        "temp_spread": 3.8,
+        "precip_spread": 0,
+        "wind_spread": 0.8,
+        "gust_spread": 14.1,
+        "ifs_temp": 7.6,
+        "icon_temp": 11.4,
+        "ifs_gust": 13.0,
+        "icon_gust": 27.0,
+        "ipma_temp": 1.1,
+        "storm_confirmed": false,
+        "hail_confirmed": false,
+        "clear_confirmed": true,
+        "sources_active": 3,
+        "ipma_station": "IPMA/Vila Real (daily)"
+      },
+      "sources": {
+        "missing": {
+          "ecmwf_ifs025": [
+            "freezing_level_height",
+            "lifted_index",
+            "convective_inhibition",
+            "lightning_potential"
+          ],
+          "icon_seamless": [
+            "lifted_index",
+            "lightning_potential"
+          ]
+        },
+        "rejected": {
+          "ecmwf_ifs025": {},
+          "icon_seamless": {
+            "convective_inhibition": 5
+          }
+        }
+      }
+    }
+  ],
+  "sources_failed": [
+    "AEMET error: not well-formed (invalid token): line 1, column 50"
+  ]
+}
