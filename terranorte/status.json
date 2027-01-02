@@ -1,0 +1,507 @@
+{
+  "schema_version": 3,
+  "engine_version": "22.0",
+  "product": "status",
+  "run_id": "265eb864da87",
+  "event": "terranorte",
+  "event_name": "Terra Norte",
+  "timestamp_utc": "2027-01-02T19:42:00.395620+00:00",
+  "timestamp_local": "2027-01-02T19:42:00.395620+00:00",
+  "last_update": "19:42",
+  "degraded": false,
+  "degraded_reason": null,
+  "data_sources": [
+    "ECMWF IFS 0.25° (Open-Meteo ecmwf_ifs025) — primary",
+    "DWD ICON-EU (Open-Meteo icon_seamless) — secondary + storm diagnostics",
+    "IPMA point forecast — anchor",
+    "IPMA warnings — institutional override",
+    "AEMET CAP — NW Iberia override",
+    "NASA POWER — irradiance fallback",
+    "DSS microclimate — wind exposure, valley window"
+  ],
+  "consensus_engine": {
+    "weights": {
+      "IFS": 0.55,
+      "ICON": 0.35,
+      "IPMA": 0.1
+    },
+    "models_identical_detected": false
+  },
+  "summary": {
+    "alert_level": "CRITICAL",
+    "alert_rank": 90,
+    "worst_sector": "CARAVELAS",
+    "min_mri": -1,
+    "max_wind": 22.7,
+    "max_gust": 67.6,
+    "snow_detected": false,
+    "storm_detected": false,
+    "storm_level": "NONE",
+    "heat_detected": false,
+    "heat_level": "NONE",
+    "max_wbgt_c": 8.8,
+    "aemet_storm_alert": false,
+    "aemet_alert_text": "AEMET not configured",
+    "ipma_active": false,
+    "nasa_power_coverage": "0/4",
+    "ipma_forecast_coverage": "4/4",
+    "divergence_log": [
+      {
+        "sector": "VILA REAL",
+        "status": "UNCERTAIN",
+        "temp_spread": 2.6,
+        "gust_spread": 5.8
+      },
+      {
+        "sector": "VREIA DE JALES",
+        "status": "UNCERTAIN",
+        "temp_spread": 2.4,
+        "gust_spread": 1.1
+      },
+      {
+        "sector": "CARAVELAS",
+        "status": "DIVERGENT",
+        "temp_spread": 2.0,
+        "gust_spread": 39.9
+      },
+      {
+        "sector": "MASCOSELO",
+        "status": "DIVERGENT",
+        "temp_spread": 2.5,
+        "gust_spread": 40.3
+      }
+    ],
+    "divergent_sectors": [
+      "CARAVELAS",
+      "MASCOSELO"
+    ],
+    "sectors_failed": [],
+    "sectors_ok": 4,
+    "sectors_expected": 4,
+    "ipma_upcoming": [
+      {
+        "type": "Precipitação",
+        "level": "yellow",
+        "rank": 2,
+        "start_local": "2027-01-03T12:00:00",
+        "end_local": "2027-01-03T21:00:00",
+        "active": false,
+        "text": "Chuva, por vezes forte.",
+        "areas": [
+          "VRL"
+        ]
+      }
+    ]
+  },
+  "sectors": [
+    {
+      "id": 1,
+      "name": "VILA REAL",
+      "coords": {
+        "lat": 41.3001,
+        "lon": -7.7432,
+        "elevation": 464
+      },
+      "terrain_type": "FLAT",
+      "description": "PARTIDA / META",
+      "current": {
+        "eei": 6,
+        "status": "WARNING",
+        "status_rank": 60,
+        "color": "#e67e22",
+        "temp": 9.5,
+        "wind": 9.0,
+        "gust": 30.5,
+        "rain": 0.0,
+        "humidity": 90.0,
+        "irradiance": 64.3,
+        "irradiance_source": "CODE_ESTIMATE",
+        "freezing_level": 1926.0,
+        "code": 2,
+        "snow_detected": false,
+        "snow_intensity": null,
+        "cape": 12.0,
+        "lifted_index": 0.0,
+        "cin": 0.0,
+        "lightning_potential": 0,
+        "storm_level": "NONE",
+        "ipma_warnings": [],
+        "heat": {
+          "wbgt_c": 8.8,
+          "heat_level": "NONE",
+          "in_window": true
+        },
+        "microclimate_notes": "NORTADA FOG",
+        "microclimate_log": [
+          "fog",
+          "irr<-est"
+        ],
+        "calibration": null
+      },
+      "forecast_3h": {
+        "eei": 4.1,
+        "temp": 7.2,
+        "wind": 3.0,
+        "gust": 20.5,
+        "rain": 0.0,
+        "code": 2,
+        "lightning_potential": 0
+      },
+      "forecast_6h": {
+        "eei": 2.6,
+        "temp": 6.0,
+        "wind": 2.9,
+        "gust": 9.5,
+        "rain": 0.0,
+        "code": 3,
+        "lightning_potential": 0
+      },
+      "consensus": {
+        "status": "UNCERTAIN",
+        "models_identical": false,
+        "temp_spread": 2.6,
+        "precip_spread": 0,
+        "wind_spread": 0.3,
+        "gust_spread": 5.8,
+        "ifs_temp": 8.6,
+        "icon_temp": 11.2,
+        "ifs_gust": 33.0,
+        "icon_gust": 27.0,
+        "ipma_temp": 8.8,
+        "storm_confirmed": false,
+        "hail_confirmed": false,
+        "clear_confirmed": true,
+        "sources_active": 3,
+        "ipma_station": "IPMA/Vila Real (daily)"
+      },
+      "sources": {
+        "missing": {
+          "ecmwf_ifs025": [
+            "freezing_level_height",
+            "lifted_index",
+            "convective_inhibition",
+            "lightning_potential"
+          ],
+          "icon_seamless": [
+            "lifted_index",
+            "lightning_potential"
+          ]
+        },
+        "rejected": {
+          "ecmwf_ifs025": {
+            "precipitation": 3
+          },
+          "icon_seamless": {
+            "convective_inhibition": 16
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "VREIA DE JALES",
+      "coords": {
+        "lat": 41.43633,
+        "lon": -7.59172,
+        "elevation": 861
+      },
+      "terrain_type": "CLIMB",
+      "description": "TERRAS DE JALES",
+      "current": {
+        "eei": 2,
+        "status": "DANGER",
+        "status_rank": 80,
+        "color": "#e74c3c",
+        "temp": 6.8,
+        "wind": 14.9,
+        "gust": 37.8,
+        "rain": 0.02,
+        "humidity": 93.0,
+        "irradiance": 28.6,
+        "irradiance_source": "CODE_ESTIMATE",
+        "freezing_level": 1907.0,
+        "code": 51,
+        "snow_detected": false,
+        "snow_intensity": null,
+        "cape": 6.0,
+        "lifted_index": 0.0,
+        "cin": 0.0,
+        "lightning_potential": 0,
+        "storm_level": "NONE",
+        "ipma_warnings": [],
+        "heat": {
+          "wbgt_c": 6.3,
+          "heat_level": "NONE",
+          "in_window": true
+        },
+        "microclimate_notes": null,
+        "microclimate_log": [
+          "irr<-est"
+        ],
+        "calibration": null
+      },
+      "forecast_3h": {
+        "eei": 0.7,
+        "temp": 4.8,
+        "wind": 8.9,
+        "gust": 29.4,
+        "rain": 0.0,
+        "code": 3,
+        "lightning_potential": 0
+      },
+      "forecast_6h": {
+        "eei": -0.8,
+        "temp": 3.4,
+        "wind": 4.8,
+        "gust": 14.9,
+        "rain": 0.02,
+        "code": 51,
+        "lightning_potential": 0
+      },
+      "consensus": {
+        "status": "UNCERTAIN",
+        "models_identical": false,
+        "temp_spread": 2.4,
+        "precip_spread": 0.0,
+        "wind_spread": 2.2,
+        "gust_spread": 1.1,
+        "ifs_temp": 5.9,
+        "icon_temp": 8.3,
+        "ifs_gust": 37.0,
+        "icon_gust": 38.0,
+        "ipma_temp": 6.2,
+        "storm_confirmed": false,
+        "hail_confirmed": false,
+        "clear_confirmed": false,
+        "sources_active": 3,
+        "ipma_station": "IPMA/Vila Real (daily)"
+      },
+      "sources": {
+        "missing": {
+          "ecmwf_ifs025": [
+            "freezing_level_height",
+            "lifted_index",
+            "convective_inhibition",
+            "lightning_potential"
+          ],
+          "icon_seamless": [
+            "lifted_index",
+            "lightning_potential"
+          ]
+        },
+        "rejected": {
+          "ecmwf_ifs025": {},
+          "icon_seamless": {
+            "convective_inhibition": 29
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "CARAVELAS",
+      "coords": {
+        "lat": 41.36374,
+        "lon": -7.7631,
+        "elevation": 1321
+      },
+      "terrain_type": "CLIMB",
+      "description": "ALVÃO · COTA MÁXIMA",
+      "current": {
+        "eei": -1,
+        "status": "CRITICAL",
+        "status_rank": 90,
+        "color": "#8b0000",
+        "temp": 3.9,
+        "wind": 22.7,
+        "gust": 67.6,
+        "rain": 0.0,
+        "humidity": 97.0,
+        "irradiance": 64.3,
+        "irradiance_source": "CODE_ESTIMATE",
+        "freezing_level": 2150.0,
+        "code": 2,
+        "snow_detected": false,
+        "snow_intensity": null,
+        "cape": 16.0,
+        "lifted_index": 0.0,
+        "cin": 0.0,
+        "lightning_potential": 0,
+        "storm_level": "NONE",
+        "ipma_warnings": [],
+        "heat": {
+          "wbgt_c": 3.7,
+          "heat_level": "NONE",
+          "in_window": true
+        },
+        "microclimate_notes": null,
+        "microclimate_log": [
+          "ridge+60%V",
+          "irr<-est"
+        ],
+        "calibration": null
+      },
+      "forecast_3h": {
+        "eei": -3.8,
+        "temp": 1.5,
+        "wind": 12.6,
+        "gust": 53.6,
+        "rain": 0.0,
+        "code": 2,
+        "lightning_potential": 0
+      },
+      "forecast_6h": {
+        "eei": -4.4,
+        "temp": 0.9,
+        "wind": 10.7,
+        "gust": 33.6,
+        "rain": 0.0,
+        "code": 3,
+        "lightning_potential": 0
+      },
+      "consensus": {
+        "status": "DIVERGENT",
+        "models_identical": false,
+        "temp_spread": 2.0,
+        "precip_spread": 0,
+        "wind_spread": 14.5,
+        "gust_spread": 39.9,
+        "ifs_temp": 3.2,
+        "icon_temp": 5.2,
+        "ifs_gust": 33.0,
+        "icon_gust": 73.0,
+        "ipma_temp": 3.2,
+        "storm_confirmed": false,
+        "hail_confirmed": false,
+        "clear_confirmed": false,
+        "sources_active": 3,
+        "ipma_station": "IPMA/Vila Real (daily)"
+      },
+      "sources": {
+        "missing": {
+          "ecmwf_ifs025": [
+            "freezing_level_height",
+            "lifted_index",
+            "convective_inhibition",
+            "lightning_potential"
+          ],
+          "icon_seamless": [
+            "lifted_index",
+            "lightning_potential"
+          ]
+        },
+        "rejected": {
+          "ecmwf_ifs025": {
+            "precipitation": 3
+          },
+          "icon_seamless": {
+            "convective_inhibition": 2
+          }
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "MASCOSELO",
+      "coords": {
+        "lat": 41.31602,
+        "lon": -7.87638,
+        "elevation": 876
+      },
+      "terrain_type": "DESCEND",
+      "description": "CAMPEÃ",
+      "current": {
+        "eei": 2,
+        "status": "DANGER",
+        "status_rank": 80,
+        "color": "#e74c3c",
+        "temp": 6.6,
+        "wind": 13.7,
+        "gust": 49.2,
+        "rain": 0.02,
+        "humidity": 97.0,
+        "irradiance": 28.6,
+        "irradiance_source": "CODE_ESTIMATE",
+        "freezing_level": 1891.0,
+        "code": 51,
+        "snow_detected": false,
+        "snow_intensity": null,
+        "cape": 18.0,
+        "lifted_index": 0.0,
+        "cin": 0.0,
+        "lightning_potential": 0,
+        "storm_level": "NONE",
+        "ipma_warnings": [],
+        "heat": {
+          "wbgt_c": 6.4,
+          "heat_level": "NONE",
+          "in_window": true
+        },
+        "microclimate_notes": null,
+        "microclimate_log": [
+          "irr<-est"
+        ],
+        "calibration": null
+      },
+      "forecast_3h": {
+        "eei": 0.1,
+        "temp": 4.4,
+        "wind": 9.3,
+        "gust": 39.5,
+        "rain": 0.0,
+        "code": 3,
+        "lightning_potential": 0
+      },
+      "forecast_6h": {
+        "eei": -1.0,
+        "temp": 3.4,
+        "wind": 7.2,
+        "gust": 29.1,
+        "rain": 0.0,
+        "code": 3,
+        "lightning_potential": 0
+      },
+      "consensus": {
+        "status": "DIVERGENT",
+        "models_identical": false,
+        "temp_spread": 2.5,
+        "precip_spread": 0.0,
+        "wind_spread": 11.7,
+        "gust_spread": 40.3,
+        "ifs_temp": 5.7,
+        "icon_temp": 8.2,
+        "ifs_gust": 34.0,
+        "icon_gust": 74.0,
+        "ipma_temp": 6.1,
+        "storm_confirmed": false,
+        "hail_confirmed": false,
+        "clear_confirmed": false,
+        "sources_active": 3,
+        "ipma_station": "IPMA/Vila Real (daily)"
+      },
+      "sources": {
+        "missing": {
+          "ecmwf_ifs025": [
+            "freezing_level_height",
+            "lifted_index",
+            "convective_inhibition",
+            "lightning_potential"
+          ],
+          "icon_seamless": [
+            "lifted_index",
+            "lightning_potential"
+          ]
+        },
+        "rejected": {
+          "ecmwf_ifs025": {
+            "precipitation": 3
+          },
+          "icon_seamless": {
+            "convective_inhibition": 12
+          }
+        }
+      }
+    }
+  ],
+  "sources_failed": []
+}
